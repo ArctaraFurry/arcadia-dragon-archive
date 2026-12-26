@@ -3,7 +3,7 @@
 아크타라님이 만든 드래곤·수인 캐릭터 **38명**의 일러스트·프로필·CHARACTER DATA·5부작 이야기를 한눈에 볼 수 있는 정적 웹사이트입니다.
 외부 CDN이나 백엔드 없이 `index.html` 한 장과 `images/` 폴더만으로 동작해 **GitHub Pages·Netlify·Vercel·일반 웹 호스팅** 어디에나 그대로 올릴 수 있습니다.
 
-> 🛡️ **〈스틸 베일 (Steel Veil)〉 · 🦇 〈박쥐 특수편대 (Night-Bat Special Squadron)〉 대원 322명은 별도 사이트에서 볼 수 있습니다** — <https://arctarafurry.github.io/night-bat-squadron/> (저장소 `ArctaraFurry/night-bat-squadron`). 이 아카이브 상단 헤더·필터 바·푸터의 「🛡️ 스틸 베일 · 🦇 박쥐 특수편대 사이트 바로가기」 링크로 바로 이동할 수 있습니다.
+> 🛡️ **〈스틸 베일 (Steel Veil)〉 · 🦇 〈박쥐 특수편대 (Night-Bat Special Squadron)〉 대원 323명은 별도 사이트에서 볼 수 있습니다** — <https://arctarafurry.github.io/night-bat-squadron/> (저장소 `ArctaraFurry/night-bat-squadron`). 이 아카이브 상단 헤더·필터 바·푸터의 「🛡️ 스틸 베일 · 🦇 박쥐 특수편대 사이트 바로가기」 링크로 바로 이동할 수 있습니다.
 
 ## 수록 현황 (2026-12-25 기준)
 
