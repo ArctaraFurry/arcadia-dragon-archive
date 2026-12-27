@@ -82,6 +82,7 @@ img{max-width:100%; display:block}
 .tab-link:hover{border-color:var(--accent); color:var(--text)}
 footer a.foot-link{color:var(--accent-2); font-weight:700; text-decoration:none; white-space:nowrap}
 footer a.foot-link:hover{text-decoration:underline}
+@media (max-width:560px){ footer a.foot-link{white-space:normal; overflow-wrap:anywhere; max-width:100%} }
 .eyebrow{
   display:inline-flex; align-items:center; gap:9px; font-size:.74rem; letter-spacing:.22em; font-weight:800;
   padding:8px 14px; border-radius:999px; border:1px solid var(--border-strong);
@@ -234,14 +235,40 @@ html[data-theme="light"] .modal-backdrop{background:rgba(15,23,42,.42)}
 }
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
 @keyframes popIn{from{opacity:0; transform:translateY(14px) scale(.985)}to{opacity:1; transform:none}}
+/* top bar: prev/next member navigation + close button (sticky at the top of the modal) */
+.modal-topbar{
+  position:sticky; top:0; z-index:7;
+  display:flex; align-items:center; gap:8px;
+  padding:10px 12px 10px 14px;
+  background:var(--panel-solid); border-bottom:1px solid var(--border);
+  border-radius:25px 25px 0 0;
+}
+.modal-nav{display:flex; align-items:center; justify-content:space-between; gap:8px; flex:1 1 auto; min-width:0}
+.modal-navbtn{
+  flex:0 0 auto; display:inline-flex; align-items:center; justify-content:center; white-space:nowrap;
+  cursor:pointer; font-family:inherit; font-size:.82rem; font-weight:800; line-height:1.1;
+  padding:8px 14px; min-height:38px; border-radius:999px;
+  border:1px solid var(--border-strong); background:var(--card-2); color:var(--text);
+  transition:border-color .15s ease, transform .15s ease, color .15s ease;
+}
+.modal-navbtn:hover:not(:disabled){border-color:var(--accent); color:var(--accent); transform:translateY(-1px)}
+.modal-navbtn:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
+.modal-navbtn:disabled{opacity:.35; cursor:default}
 .modal-close{
-  position:sticky; top:12px; float:right; margin:12px 12px 0 0; z-index:6; width:40px; height:40px; border-radius:12px;
+  flex:0 0 auto; width:40px; height:40px; border-radius:12px;
   border:1px solid var(--border-strong); background:var(--panel); color:var(--text); cursor:pointer; font-size:1.2rem; line-height:1;
-  display:grid; place-items:center; backdrop-filter:blur(10px);
+  display:grid; place-items:center;
 }
 .modal-close:hover{border-color:var(--accent); color:var(--accent)}
-.modal-top{display:grid; grid-template-columns:minmax(0, 1.12fr) minmax(0, .88fr); gap:22px; padding:20px 24px 8px; clear:both}
-@media (max-width:840px){ .modal-top{grid-template-columns:1fr; padding:14px 16px 4px} .modal{pad:0; padding:10px} .modal-panel{max-height:calc(100dvh - 20px); border-radius:20px} }
+.modal-close:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
+.modal-top{display:grid; grid-template-columns:minmax(0, 1.12fr) minmax(0, .88fr); gap:22px; padding:12px 24px 8px}
+@media (max-width:840px){
+  .modal-top{grid-template-columns:1fr; padding:12px 16px 4px}
+  .modal{pad:0; padding:10px} .modal-panel{max-height:calc(100dvh - 20px); border-radius:20px}
+  .modal-topbar{padding:8px 10px 8px 12px; border-radius:19px 19px 0 0}
+  .modal-navbtn{font-size:.8rem; padding:7px 12px; min-height:36px}
+  .modal-close{width:38px; height:38px}
+}
 .m-media{display:flex; flex-direction:column; gap:10px; min-width:0}
 .m-figure{position:relative; border-radius:18px; overflow:hidden; border:1px solid var(--border); background:linear-gradient(160deg,#141d33,#0a1020)}
 html[data-theme="light"] .m-figure{background:linear-gradient(160deg,#e8edfa,#f8faff)}
@@ -390,7 +417,13 @@ body.no-scroll{overflow:hidden}
 <div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="mName" aria-describedby="mTagline">
   <div class="modal-backdrop" data-close="1"></div>
   <div class="modal-panel" id="modalPanel" tabindex="-1">
-    <button type="button" class="modal-close" id="modalClose" aria-label="상세 닫기">✕</button>
+    <div class="modal-topbar">
+      <div class="modal-nav" role="group" aria-label="대원 이동">
+        <button type="button" class="modal-navbtn" id="modalPrev">← 이전 대원</button>
+        <button type="button" class="modal-navbtn" id="modalNext">다음 대원 →</button>
+      </div>
+      <button type="button" class="modal-close" id="modalClose" aria-label="상세 닫기">✕</button>
+    </div>
     <div id="modalContent"></div>
   </div>
 </div>
@@ -514,10 +547,38 @@ body.no-scroll{overflow:hidden}
     return {label: item.label || c.name + " 메인 일러스트", webp: item.webp, orig: item.orig};
   }
 
-  function openModal(id){
-    var c = DATA.filter(function(x){ return x.id === id; })[0];
-    if (!c) return;
-    lastFocus = document.activeElement;
+  var modalList = [];
+  var currentId = null;
+
+  function charById(id){
+    for (var i = 0; i < DATA.length; i++) { if (DATA[i].id === id) return DATA[i]; }
+    return null;
+  }
+  function defaultOrder(){
+    return DATA.slice().sort(function(a, b){ return a._order - b._order; }).map(function(x){ return x.id; });
+  }
+  function updateModalNav(){
+    var prev = document.getElementById("modalPrev");
+    var next = document.getElementById("modalNext");
+    if (!prev || !next) return;
+    var active = document.activeElement;
+    var idx = modalList.indexOf(currentId);
+    var p = idx > 0 ? charById(modalList[idx - 1]) : null;
+    var n = (idx >= 0 && idx < modalList.length - 1) ? charById(modalList[idx + 1]) : null;
+    prev.disabled = !p;
+    next.disabled = !n;
+    prev.title = p ? ("이전 대원 · " + charNum(p) + " " + p.name) : "첫 번째 대원입니다";
+    next.title = n ? ("다음 대원 · " + charNum(n) + " " + n.name) : "마지막 대원입니다";
+    // keep keyboard focus on a usable control when the focused nav button hits a boundary
+    if ((active === prev && prev.disabled) || (active === next && next.disabled)) {
+      if (!prev.disabled) prev.focus();
+      else if (!next.disabled) next.focus();
+      else document.getElementById("modalClose").focus();
+    }
+  }
+
+  function renderModalContent(c){
+    currentId = c.id;
     var media = [{label: c.name + " · 메인 일러스트", webp: c.imgWebp, orig: c.orig}].concat(c.extraMedia || []);
     var mediaHtml = media.map(function(m, i){
       return '<button type="button" class="m-thumb' + (i === 0 ? ' active' : '') + '" data-idx="' + i + '" title="' + esc(m.label) + '" aria-label="' + esc(m.label) + ' 썸네일">' +
@@ -583,13 +644,7 @@ body.no-scroll{overflow:hidden}
       '</div>';
 
     document.getElementById("modalContent").innerHTML = html;
-    var modal = document.getElementById("modal");
-    modal.hidden = false;
-    document.body.classList.add("no-scroll");
-    var panel = document.getElementById("modalPanel");
-    panel.scrollTop = 0;
-    document.getElementById("modalClose").focus();
-    try { history.replaceState(null, "", "#char=" + encodeURIComponent(c.id)); } catch(e){}
+    updateModalNav();
 
     // thumb switching
     document.getElementById("mThumbs").addEventListener("click", function(ev){
@@ -605,6 +660,37 @@ body.no-scroll{overflow:hidden}
     document.getElementById("mMainImg").onclick = function(){
       openLightbox(this.currentSrc || this.src, this.alt, document.getElementById("mMediaLabel").textContent);
     };
+  }
+
+  function openModal(id){
+    var c = charById(id);
+    if (!c) return;
+    // navigation follows the list currently shown on screen (filter + search + sort)
+    var shown = filtered();
+    var shownIds = shown.map(function(x){ return x.id; });
+    modalList = shownIds.indexOf(id) !== -1 ? shownIds : defaultOrder();
+    lastFocus = document.activeElement;
+    renderModalContent(c);
+    var modal = document.getElementById("modal");
+    modal.hidden = false;
+    document.body.classList.add("no-scroll");
+    document.getElementById("modalPanel").scrollTop = 0;
+    document.getElementById("modalClose").focus();
+    try { history.replaceState(null, "", "#char=" + encodeURIComponent(c.id)); } catch(e){}
+  }
+
+  function stepModal(dir){
+    var modal = document.getElementById("modal");
+    if (!modal || modal.hidden) return;
+    var idx = modalList.indexOf(currentId);
+    if (idx < 0) return;
+    var nextId = modalList[idx + dir];
+    if (!nextId) return;
+    var c = charById(nextId);
+    if (!c) return;
+    renderModalContent(c);
+    document.getElementById("modalPanel").scrollTop = 0;
+    try { history.replaceState(null, "", "#char=" + encodeURIComponent(c.id)); } catch(e){}
   }
 
   var lb = document.getElementById("lightbox");
@@ -636,6 +722,7 @@ body.no-scroll{overflow:hidden}
     var modal = document.getElementById("modal");
     closeLightbox();
     if (modal.hidden) return;
+    currentId = null;
     modal.hidden = true;
     document.body.classList.remove("no-scroll");
     document.getElementById("modalContent").innerHTML = "";
@@ -675,13 +762,26 @@ body.no-scroll{overflow:hidden}
     openModal(card.getAttribute("data-id"));
   });
   document.getElementById("modalClose").addEventListener("click", closeModal);
+  document.getElementById("modalPrev").addEventListener("click", function(){ stepModal(-1); });
+  document.getElementById("modalNext").addEventListener("click", function(){ stepModal(1); });
   document.getElementById("modal").addEventListener("click", function(ev){
     if (ev.target.getAttribute && ev.target.getAttribute("data-close")) closeModal();
   });
   document.addEventListener("keydown", function(ev){
-    if (ev.key !== "Escape") return;
+    if (ev.key === "Escape") {
+      if (lb && lb.open) return;
+      closeModal();
+      return;
+    }
+    if (ev.key !== "ArrowLeft" && ev.key !== "ArrowRight") return;
+    var modal = document.getElementById("modal");
+    if (!modal || modal.hidden) return;
     if (lb && lb.open) return;
-    closeModal();
+    if (ev.altKey || ev.ctrlKey || ev.metaKey) return;
+    var t = ev.target;
+    if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.tagName === "SELECT" || t.isContentEditable)) return;
+    ev.preventDefault();
+    stepModal(ev.key === "ArrowLeft" ? -1 : 1);
   });
   document.getElementById("lightboxClose").addEventListener("click", closeLightbox);
   document.getElementById("lightboxZoom").addEventListener("click", function(){ setLightboxFit(!lb.classList.contains("is-fit")); });
