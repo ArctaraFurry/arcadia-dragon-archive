@@ -229,7 +229,10 @@ footer strong{color:var(--muted)}
 .modal-backdrop{position:absolute; inset:0; background:rgba(3,6,14,.74); backdrop-filter:blur(7px); animation:fadeIn .18s ease}
 html[data-theme="light"] .modal-backdrop{background:rgba(15,23,42,.42)}
 .modal-panel{
-  position:relative; width:min(1060px, 100%); max-height:calc(100dvh - 44px); overflow-y:auto; overscroll-behavior:contain;
+  position:relative; width:min(1060px, 100%);
+  max-height:calc(100vh - 44px);
+  max-height:calc(100dvh - 44px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
+  overflow-y:auto; overscroll-behavior:contain; -webkit-overflow-scrolling:touch;
   background:var(--panel-solid); border:1px solid var(--border-strong); border-radius:26px; box-shadow:var(--shadow);
   animation:popIn .22s cubic-bezier(.2,.8,.2,1);
 }
@@ -264,8 +267,8 @@ html[data-theme="light"] .modal-backdrop{background:rgba(15,23,42,.42)}
 .modal-top{display:grid; grid-template-columns:minmax(0, 1.12fr) minmax(0, .88fr); gap:22px; padding:12px 24px 8px}
 @media (max-width:840px){
   .modal-top{grid-template-columns:1fr; padding:12px 16px 4px}
-  .modal{pad:0; padding:10px} .modal-panel{max-height:calc(100dvh - 20px); border-radius:20px}
-  .modal-topbar{padding:8px 10px 8px 12px; border-radius:19px 19px 0 0}
+  .modal{padding:max(10px, env(safe-area-inset-top, 0px)) 10px max(10px, env(safe-area-inset-bottom, 0px))} .modal-panel{max-height:calc(100vh - 20px); max-height:calc(100dvh - 20px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)); border-radius:20px}
+  .modal-topbar{padding:max(8px, env(safe-area-inset-top, 0px)) 10px 8px 12px; border-radius:19px 19px 0 0}
   .modal-navbtn{font-size:.8rem; padding:7px 12px; min-height:36px}
   .modal-close{width:38px; height:38px}
 }
@@ -275,7 +278,7 @@ html[data-theme="light"] .m-figure{background:linear-gradient(160deg,#e8edfa,#f8
 .m-figure img{display:block; width:100%; height:auto; max-height:none; object-fit:contain; margin-inline:auto; cursor:zoom-in; background:#04060d}
 .m-figure:fullscreen img{max-height:96vh}
 /* original-size lightbox (modal image click) */
-dialog.lightbox{position:fixed; inset:0; margin:0; padding:0; border:0; color:#fff; width:100vw; height:100vh; max-width:none; max-height:none; background:transparent; overflow:hidden}
+dialog.lightbox{position:fixed; inset:0; margin:0; padding:0; border:0; color:#fff; width:100vw; height:100vh; height:100dvh; max-width:none; max-height:none; background:transparent; overflow:hidden}
 dialog.lightbox::backdrop{background:rgba(2,4,10,.94)}
 .lightbox-scroll{position:absolute; inset:0; overflow:auto; overscroll-behavior:contain; background:rgba(2,4,10,.94); -webkit-overflow-scrolling:touch}
 .lightbox-stage{box-sizing:border-box; display:flex; align-items:center; justify-content:center; min-width:100%; min-height:100%; width:max-content; padding:64px 20px 36px}
@@ -375,12 +378,12 @@ html[data-theme="light"] .m-profile-link{color:#fff; background:linear-gradient(
     <div class="hero-top">
       <span class="eyebrow"><span class="dot"></span>ARCADIA DRAGON ARCHIVE</span>
       <div class="hero-actions">
-        <a class="nightbat-link" href="https://arctarafurry.github.io/night-bat-squadron/?v=680" target="_blank" rel="noopener">🛡️ 스틸 베일 · 🦇 박쥐 특수편대 사이트 바로가기 ↗</a>
+        <a class="nightbat-link" href="https://arctarafurry.github.io/night-bat-squadron/?v=702" target="_blank" rel="noopener">🛡️ 스틸 베일 · 🦇 박쥐 특수편대 사이트 바로가기 ↗</a>
         <button type="button" id="themeToggle" class="theme-toggle" aria-label="다크/라이트 테마 전환">🌙 다크</button>
       </div>
     </div>
     <h1>드래곤 캐릭터 도감</h1>
-    <p class="lede">아크타라님의 드래곤·수인 캐릭터 아카이브. <strong>일러스트 · CHARACTER DATA · 외형·성격·고유 능력 · 5부작 이야기</strong>를 한곳에서 — 2026년 12월 29일 최신 캐릭터까지 수록했습니다. 카드를 눌러 자세히 보고, 검색과 필터로 빠르게 찾아보세요. 〈스틸 베일 (Steel Veil)〉과 〈박쥐 특수편대 (Night-Bat Special Squadron)〉 대원 680명은 별도 사이트 — <a href="https://arctarafurry.github.io/night-bat-squadron/?v=680" target="_blank" rel="noopener"><strong>🛡️ 스틸 베일 · 🦇 박쥐 특수편대 사이트 바로가기</strong></a> — 에서 볼 수 있습니다.</p>
+    <p class="lede">아크타라님의 드래곤·수인 캐릭터 아카이브. <strong>일러스트 · CHARACTER DATA · 외형·성격·고유 능력 · 5부작 이야기</strong>를 한곳에서 — 2026년 12월 29일 최신 캐릭터까지 수록했습니다. 카드를 눌러 자세히 보고, 검색과 필터로 빠르게 찾아보세요. 〈스틸 베일 (Steel Veil)〉과 〈박쥐 특수편대 (Night-Bat Special Squadron)〉 대원 702명은 별도 사이트 — <a href="https://arctarafurry.github.io/night-bat-squadron/?v=702" target="_blank" rel="noopener"><strong>🛡️ 스틸 베일 · 🦇 박쥐 특수편대 사이트 바로가기</strong></a> — 에서 볼 수 있습니다.</p>
     <div class="hero-stats" id="heroStats" aria-label="수록 현황"></div>
   </div>
 </header>
@@ -394,7 +397,7 @@ html[data-theme="light"] .m-profile-link{color:#fff; background:linear-gradient(
         <button type="button" id="clearSearch" class="clear-search" aria-label="검색어 지우기">✕</button>
       </div>
       <div class="tabs" id="tabs" role="tablist" aria-label="소속별 필터"></div>
-      <a class="tab tab-link" href="https://arctarafurry.github.io/night-bat-squadron/?v=680" target="_blank" rel="noopener">🛡️ 스틸 베일 · 🦇 박쥐 특수편대 ↗</a>
+      <a class="tab tab-link" href="https://arctarafurry.github.io/night-bat-squadron/?v=702" target="_blank" rel="noopener">🛡️ 스틸 베일 · 🦇 박쥐 특수편대 ↗</a>
     </div>
     <div class="toolbar-meta">
       <span id="resultCount" aria-live="polite"></span>
@@ -420,7 +423,7 @@ html[data-theme="light"] .m-profile-link{color:#fff; background:linear-gradient(
   <div class="wrap foot-inner">
     <span><strong>ARCADIA DRAGON ARCHIVE</strong> · 드래곤 캐릭터 도감 · 총 <span id="footCount"></span>명 수록</span>
     <span>정적 사이트 (index.html + images/) · GitHub Pages 바로 업로드 가능 · 최신 반영 2026-12-29</span>
-    <a class="foot-link" href="https://arctarafurry.github.io/night-bat-squadron/?v=680" target="_blank" rel="noopener">🛡️ 스틸 베일 · 🦇 박쥐 특수편대 (Night-Bat Special Squadron) 사이트 바로가기 ↗</a>
+    <a class="foot-link" href="https://arctarafurry.github.io/night-bat-squadron/?v=702" target="_blank" rel="noopener">🛡️ 스틸 베일 · 🦇 박쥐 특수편대 (Night-Bat Special Squadron) 사이트 바로가기 ↗</a>
   </div>
 </footer>
 
