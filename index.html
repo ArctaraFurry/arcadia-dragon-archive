@@ -37,7 +37,7 @@ html[data-theme="light"]{
 html{scroll-behavior:smooth}
 body{
   margin:0; color:var(--text); font-family:"Pretendard","Pretendard Variable",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;
-  line-height:1.6; -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+  line-height:1.7; word-break:keep-all; overflow-wrap:break-word; -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
   background-color:var(--bg);
   background-image:
     radial-gradient(1100px 560px at 8% -8%, var(--hero-glow-1), transparent 62%),
@@ -103,7 +103,7 @@ footer a.foot-link:hover{text-decoration:underline}
   -webkit-background-clip:text; background-clip:text; color:transparent;
 }
 html[data-theme="light"] .hero h1{background:linear-gradient(100deg, #0f172a 12%, #5b21b6 45%, #0e7490 70%, #b45309 96%); -webkit-background-clip:text; background-clip:text; color:transparent}
-.hero .lede{margin:0; max-width:760px; color:var(--muted); font-size:clamp(.98rem, 1.5vw, 1.1rem); line-height:1.75}
+.hero .lede{margin:0; max-width:760px; color:var(--muted); font-size:clamp(.98rem, 1.5vw, 1.1rem); line-height:1.85}
 .hero .lede strong{color:var(--text); font-weight:700}
 .hero-stats{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:12px; margin-top:30px}
 @media (max-width:860px){ .hero-stats{grid-template-columns:repeat(2, minmax(0,1fr))} .hero-stats .stat.total{grid-column:span 2} }
@@ -209,7 +209,7 @@ html[data-theme="light"] .date-chip{background:rgba(255,255,255,.85); color:#334
 .card-name{display:flex; align-items:baseline; gap:8px; flex-wrap:wrap}
 .card-name h3{margin:0; font-size:1.1rem; font-weight:800; letter-spacing:-.02em}
 .card-name .en{font-size:.78rem; color:var(--faint); font-weight:600; letter-spacing:.01em}
-.card-tagline{margin:0; font-size:.83rem; color:var(--muted); line-height:1.5; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; min-height:2.5em}
+.card-tagline{margin:0; font-size:.83rem; color:var(--muted); line-height:1.65; word-break:keep-all; overflow-wrap:break-word; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; min-height:2.6em}
 .card-chips{display:flex; flex-wrap:wrap; gap:5px; margin-top:auto; padding-top:4px}
 .chip{font-size:.7rem; font-weight:700; padding:3px 8px; border-radius:999px; background:var(--chip); color:var(--chip-text); white-space:nowrap}
 .chip.accent{background:rgba(139,92,246,.18); color:#c4b5fd}
@@ -309,15 +309,15 @@ dialog.lightbox.is-fit .lightbox-stage img{max-width:100%; max-height:calc(100vh
 html[data-theme="light"] .m-num{color:#92400e; background:rgba(180,83,9,.08); border-color:rgba(146,64,14,.25)}
 .m-name{margin:0; font-size:clamp(1.7rem, 3.4vw, 2.35rem); font-weight:900; letter-spacing:-.03em; line-height:1.12}
 .m-name .en{font-size:.45em; font-weight:700; color:var(--faint); letter-spacing:.01em; margin-left:8px}
-.m-tagline{margin:0; color:var(--muted); font-size:.95rem; line-height:1.65}
+.m-tagline{margin:0; color:var(--muted); font-size:.95rem; line-height:1.85; max-width:68ch; word-break:keep-all; overflow-wrap:break-word}
 .m-taglist{display:flex; flex-wrap:wrap; gap:6px}
 .m-tag{font-size:.74rem; font-weight:700; padding:4px 10px; border-radius:999px; background:var(--chip); color:var(--chip-text)}
-.m-affil{font-size:.84rem; color:var(--muted); line-height:1.55; border-left:3px solid var(--accent); padding-left:10px}
+.m-affil{font-size:.84rem; color:var(--muted); line-height:1.75; border-left:3px solid var(--accent); padding-left:10px; word-break:keep-all; overflow-wrap:break-word}
 .m-data{margin-top:4px; border:1px solid var(--border); border-radius:16px; overflow:hidden; background:var(--card-2)}
 .m-data .row{display:grid; grid-template-columns:104px minmax(0,1fr); gap:10px; padding:8px 12px; border-bottom:1px solid var(--border); font-size:.82rem}
 .m-data .row:last-child{border-bottom:none}
 .m-data .k{color:var(--faint); font-weight:800; font-size:.7rem; letter-spacing:.06em; padding-top:2px}
-.m-data .v{color:var(--text); font-weight:600; line-height:1.5; word-break:keep-all}
+.m-data .v{color:var(--text); font-weight:600; line-height:1.65; word-break:keep-all; overflow-wrap:break-word}
 .m-data .v.mono{font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace; font-size:.78rem; letter-spacing:.01em; color:var(--muted)}
 
 .modal-body{padding:6px 24px 30px; display:flex; flex-direction:column; gap:20px}
@@ -325,21 +325,21 @@ html[data-theme="light"] .m-num{color:#92400e; background:rgba(180,83,9,.08); bo
 .m-sec-title{display:flex; align-items:center; gap:9px; margin:0 0 10px; font-size:.8rem; font-weight:900; letter-spacing:.14em; color:var(--accent-2); text-transform:uppercase}
 .m-sec-title::after{content:""; flex:1; height:1px; background:linear-gradient(90deg, var(--border-strong), transparent)}
 .m-list{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:7px}
-.m-list li{position:relative; padding-left:16px; font-size:.9rem; line-height:1.65; color:var(--text)}
+.m-list li{position:relative; padding-left:16px; font-size:.92rem; line-height:1.85; color:var(--text); word-break:keep-all; overflow-wrap:break-word}
 .m-list li::before{content:""; position:absolute; left:2px; top:.62em; width:6px; height:6px; border-radius:50%; background:var(--accent); box-shadow:0 0 8px rgba(139,92,246,.7)}
 .m-grid-2{display:grid; grid-template-columns:1fr 1fr; gap:18px}
 @media (max-width:760px){ .m-grid-2{grid-template-columns:1fr} }
 .m-abils{display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:10px}
 .m-abil{padding:12px 14px; border-radius:14px; border:1px solid var(--border); background:var(--card-2)}
-.m-abil .an{font-weight:800; font-size:.9rem; margin-bottom:3px; color:var(--text); display:flex; align-items:center; gap:7px}
+.m-abil .an{font-weight:800; font-size:.9rem; margin-bottom:3px; color:var(--text); display:flex; align-items:center; gap:7px; line-height:1.5; word-break:keep-all}
 .m-abil .an::before{content:"◆"; font-size:.6rem; color:var(--accent-2)}
-.m-abil .ad{font-size:.85rem; color:var(--muted); line-height:1.62}
+.m-abil .ad{font-size:.87rem; color:var(--muted); line-height:1.8; word-break:keep-all; overflow-wrap:break-word}
 .m-rel{display:flex; flex-direction:column; gap:8px}
-.m-rel .ritem{font-size:.86rem; color:var(--muted); line-height:1.6}
+.m-rel .ritem{font-size:.87rem; color:var(--muted); line-height:1.75; word-break:keep-all; overflow-wrap:break-word}
 .m-rel .ritem b{color:var(--text); font-weight:800}
 .m-story-title{margin:0 0 10px; font-size:1.05rem; font-weight:800; letter-spacing:-.01em}
-.m-story-sub{margin:-4px 0 6px; font-size:.82rem; font-weight:800; color:var(--accent); line-height:1.55}
-.m-story-summary{margin:0 0 10px; font-size:.9rem; color:var(--muted); line-height:1.7}
+.m-story-sub{margin:-4px 0 8px; font-size:.82rem; font-weight:800; color:var(--accent); line-height:1.7; word-break:keep-all; overflow-wrap:break-word}
+.m-story-summary{margin:0 0 12px; font-size:.93rem; color:var(--text); opacity:.9; line-height:1.9; letter-spacing:.01em; word-break:keep-all; overflow-wrap:break-word; max-width:68ch}
 .m-extra-story .m-part summary{align-items:flex-start}
 .m-extra-story .part-title{flex:1 1 auto; min-width:0; overflow-wrap:anywhere}
 .m-extra-story .part-label{flex:none}
@@ -355,7 +355,7 @@ html[data-theme="light"] .m-num{color:#92400e; background:rgba(180,83,9,.08); bo
 .part-label{flex:none; font-size:.7rem; font-weight:900; letter-spacing:.04em; padding:3px 9px; border-radius:999px; background:rgba(139,92,246,.18); color:#c4b5fd}
 html[data-theme="light"] .part-label{background:rgba(109,40,217,.10); color:#5b21b6}
 .part-title{font-weight:800}
-.part-text{padding:0 16px 16px; color:var(--text); font-size:.9rem; line-height:1.85; white-space:pre-line; opacity:.92}
+.part-text{padding:2px 16px 18px; color:var(--text); font-size:.95rem; line-height:1.9; letter-spacing:.01em; white-space:pre-line; opacity:.94; word-break:keep-all; overflow-wrap:break-word; max-width:68ch}
 .m-src{margin-top:6px; font-size:.76rem; color:var(--faint)}
 
 /* misc */
@@ -375,12 +375,12 @@ html[data-theme="light"] .m-profile-link{color:#fff; background:linear-gradient(
     <div class="hero-top">
       <span class="eyebrow"><span class="dot"></span>ARCADIA DRAGON ARCHIVE</span>
       <div class="hero-actions">
-        <a class="nightbat-link" href="https://arctarafurry.github.io/night-bat-squadron/?v=677" target="_blank" rel="noopener">🛡️ 스틸 베일 · 🦇 박쥐 특수편대 사이트 바로가기 ↗</a>
+        <a class="nightbat-link" href="https://arctarafurry.github.io/night-bat-squadron/?v=677b" target="_blank" rel="noopener">🛡️ 스틸 베일 · 🦇 박쥐 특수편대 사이트 바로가기 ↗</a>
         <button type="button" id="themeToggle" class="theme-toggle" aria-label="다크/라이트 테마 전환">🌙 다크</button>
       </div>
     </div>
     <h1>드래곤 캐릭터 도감</h1>
-    <p class="lede">아크타라님의 드래곤·수인 캐릭터 아카이브. <strong>일러스트 · CHARACTER DATA · 외형·성격·고유 능력 · 5부작 이야기</strong>를 한곳에서 — 2026년 12월 29일 최신 캐릭터까지 수록했습니다. 카드를 눌러 자세히 보고, 검색과 필터로 빠르게 찾아보세요. 〈스틸 베일 (Steel Veil)〉과 〈박쥐 특수편대 (Night-Bat Special Squadron)〉 대원 677명은 별도 사이트 — <a href="https://arctarafurry.github.io/night-bat-squadron/?v=677" target="_blank" rel="noopener"><strong>🛡️ 스틸 베일 · 🦇 박쥐 특수편대 사이트 바로가기</strong></a> — 에서 볼 수 있습니다.</p>
+    <p class="lede">아크타라님의 드래곤·수인 캐릭터 아카이브. <strong>일러스트 · CHARACTER DATA · 외형·성격·고유 능력 · 5부작 이야기</strong>를 한곳에서 — 2026년 12월 29일 최신 캐릭터까지 수록했습니다. 카드를 눌러 자세히 보고, 검색과 필터로 빠르게 찾아보세요. 〈스틸 베일 (Steel Veil)〉과 〈박쥐 특수편대 (Night-Bat Special Squadron)〉 대원 677명은 별도 사이트 — <a href="https://arctarafurry.github.io/night-bat-squadron/?v=677b" target="_blank" rel="noopener"><strong>🛡️ 스틸 베일 · 🦇 박쥐 특수편대 사이트 바로가기</strong></a> — 에서 볼 수 있습니다.</p>
     <div class="hero-stats" id="heroStats" aria-label="수록 현황"></div>
   </div>
 </header>
@@ -394,7 +394,7 @@ html[data-theme="light"] .m-profile-link{color:#fff; background:linear-gradient(
         <button type="button" id="clearSearch" class="clear-search" aria-label="검색어 지우기">✕</button>
       </div>
       <div class="tabs" id="tabs" role="tablist" aria-label="소속별 필터"></div>
-      <a class="tab tab-link" href="https://arctarafurry.github.io/night-bat-squadron/?v=677" target="_blank" rel="noopener">🛡️ 스틸 베일 · 🦇 박쥐 특수편대 ↗</a>
+      <a class="tab tab-link" href="https://arctarafurry.github.io/night-bat-squadron/?v=677b" target="_blank" rel="noopener">🛡️ 스틸 베일 · 🦇 박쥐 특수편대 ↗</a>
     </div>
     <div class="toolbar-meta">
       <span id="resultCount" aria-live="polite"></span>
@@ -420,7 +420,7 @@ html[data-theme="light"] .m-profile-link{color:#fff; background:linear-gradient(
   <div class="wrap foot-inner">
     <span><strong>ARCADIA DRAGON ARCHIVE</strong> · 드래곤 캐릭터 도감 · 총 <span id="footCount"></span>명 수록</span>
     <span>정적 사이트 (index.html + images/) · GitHub Pages 바로 업로드 가능 · 최신 반영 2026-12-29</span>
-    <a class="foot-link" href="https://arctarafurry.github.io/night-bat-squadron/?v=677" target="_blank" rel="noopener">🛡️ 스틸 베일 · 🦇 박쥐 특수편대 (Night-Bat Special Squadron) 사이트 바로가기 ↗</a>
+    <a class="foot-link" href="https://arctarafurry.github.io/night-bat-squadron/?v=677b" target="_blank" rel="noopener">🛡️ 스틸 베일 · 🦇 박쥐 특수편대 (Night-Bat Special Squadron) 사이트 바로가기 ↗</a>
   </div>
 </footer>
 
