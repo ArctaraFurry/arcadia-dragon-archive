@@ -4,8 +4,11 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <meta name="description" content="ARCADIA DRAGON ARCHIVE — 아크타라님의 드래곤·수인 캐릭터 도감. 일러스트, 프로필, CHARACTER DATA, 5부작 이야기를 한눈에." />
-<meta name="theme-color" content="#070a13" />
+<meta name="theme-color" content="#04030c" />
 <title>ARCADIA DRAGON ARCHIVE — 드래곤 캐릭터 도감</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&display=swap" />
 <style>
 /* ============ THEME TOKENS ============ */
 :root{
@@ -370,6 +373,142 @@ body.no-scroll{overflow:hidden}
 .m-profile-link:hover, .m-profile-link:focus-visible{filter:brightness(1.06); transform:translateY(-1px); outline:none}
 html[data-theme="light"] .m-profile-link{color:#fff; background:linear-gradient(120deg,#b45309,#be123c)}
 </style>
+<style id="cosmic-theme">
+/* ============ 🌌 COSMIC / UNIVERSE THEME — 아르카디아 우주 아카이브 (Cosmic Archive) ============ */
+:root{
+  --bg:#04030c; --bg-2:#090722;
+  --panel:rgba(14,12,34,.72); --panel-solid:#0e0c22;
+  --card:rgba(14,12,34,.72); --card-2:rgba(22,18,52,.62);
+  --text:#f1edff; --muted:#b8aede; --faint:#8d82b8;
+  --border:rgba(167,139,250,.24); --border-strong:rgba(103,232,249,.42);
+  --accent:#a78bfa; --accent-2:#67e8f9; --gold:#f0abfc;
+  --bat:#c4b5fd; --steel:#67e8f9; --arcadia:#f0abfc; --other:#fdba74;
+  --chip:rgba(167,139,250,.14); --chip-text:#ddd6fe;
+  --shadow:0 24px 70px rgba(2,0,18,.72);
+  --hero-glow-1:rgba(99,102,241,.22); --hero-glow-2:rgba(168,85,247,.18); --hero-glow-3:rgba(34,211,238,.14);
+  --star:rgba(237,233,255,.92);
+}
+html[data-theme="light"]{
+  --bg:#f4f1ff; --bg-2:#ebe6ff;
+  --panel:rgba(255,255,255,.78); --panel-solid:#ffffff;
+  --card:rgba(255,255,255,.78); --card-2:rgba(244,241,255,.8);
+  --text:#191433; --muted:#5d5588; --faint:#827aaa;
+  --border:rgba(109,40,217,.16); --border-strong:rgba(14,116,144,.34);
+  --accent:#6d28d9; --accent-2:#0891b2; --gold:#a21caf;
+  --bat:#6d28d9; --steel:#0369a1; --arcadia:#a21caf; --other:#c2410c;
+  --chip:rgba(109,40,217,.08); --chip-text:#3b2f6b;
+  --shadow:0 24px 60px rgba(76,29,149,.16);
+  --hero-glow-1:rgba(99,102,241,.16); --hero-glow-2:rgba(168,85,247,.12); --hero-glow-3:rgba(34,211,238,.12);
+  --star:rgba(109,40,217,.35);
+}
+html{background:#04030c}
+html[data-theme="light"]{background:#f4f1ff}
+body{
+  font-family:"Gowun Dodum","Space Grotesk","Pretendard","Pretendard Variable",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;
+  background-color:var(--bg);
+  background-image:
+    radial-gradient(1200px 700px at 8% -10%, rgba(99,102,241,.22), transparent 62%),
+    radial-gradient(980px 640px at 94% 2%, rgba(168,85,247,.18), transparent 58%),
+    radial-gradient(920px 660px at 50% 112%, rgba(34,211,238,.14), transparent 64%),
+    linear-gradient(180deg, #04030c 0%, #07051a 48%, #04030c 100%);
+  background-attachment:fixed;
+}
+html[data-theme="light"] body{
+  background-image:
+    radial-gradient(1100px 640px at 8% -10%, rgba(99,102,241,.16), transparent 62%),
+    radial-gradient(900px 600px at 94% 2%, rgba(168,85,247,.12), transparent 58%),
+    radial-gradient(860px 620px at 50% 112%, rgba(34,211,238,.12), transparent 64%);
+}
+body::before{display:none}
+h1, .hero h1, .card-name h3, .m-name, .m-story-title, .empty strong{font-family:"Gowun Batang","Space Grotesk","Pretendard",serif}
+.eyebrow, .num-badge, .m-num, .date-chip, .badge, .tab .cnt, .stat .num, .hero-en, .m-cat, .part-label, .foot-inner strong{font-family:"Space Grotesk","Gowun Dodum","Pretendard",sans-serif}
+.hero h1{
+  background:linear-gradient(100deg, #f5f2ff 6%, #c4b5fd 34%, #67e8f9 64%, #f0abfc 94%);
+  -webkit-background-clip:text; background-clip:text; color:transparent;
+  filter:drop-shadow(0 0 22px rgba(139,92,246,.28));
+}
+html[data-theme="light"] .hero h1{background:linear-gradient(100deg,#1a1535 8%, #5b21b6 36%, #0e7490 64%, #a21caf 94%); -webkit-background-clip:text; background-clip:text; color:transparent; filter:none}
+.hero-en{margin:-2px 0 14px; font-size:clamp(.76rem,.95vw,.92rem); font-weight:700; letter-spacing:.16em; color:transparent; background:linear-gradient(90deg, #c4b5fd, #67e8f9 50%, #f0abfc); -webkit-background-clip:text; background-clip:text; word-break:keep-all; overflow-wrap:anywhere}
+html[data-theme="light"] .hero-en{background:linear-gradient(90deg,#5b21b6,#0e7490 50%,#a21caf); -webkit-background-clip:text; background-clip:text; color:transparent}
+.eyebrow{font-family:"Space Grotesk","Gowun Dodum",sans-serif; border-color:rgba(167,139,250,.42); background:linear-gradient(120deg, rgba(99,102,241,.22), rgba(168,85,247,.16) 52%, rgba(34,211,238,.16)); box-shadow:0 0 22px rgba(99,102,241,.22), inset 0 0 18px rgba(34,211,238,.08)}
+.eyebrow .dot{background:#67e8f9; box-shadow:0 0 14px #67e8f9}
+.card{
+  background:rgba(14,12,34,.72); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px);
+  border:1px solid rgba(167,139,250,.24);
+  box-shadow:0 12px 34px rgba(2,0,18,.5), inset 0 1px 0 rgba(196,181,253,.08);
+  transition:transform .22s ease, border-color .22s ease, box-shadow .22s ease;
+}
+.card:hover, .card:focus-visible{
+  transform:translateY(-5px); border-color:rgba(103,232,249,.55);
+  box-shadow:0 22px 56px rgba(2,0,18,.62), 0 0 0 1px rgba(103,232,249,.22), 0 0 36px rgba(168,85,247,.26);
+}
+html[data-theme="light"] .card{background:rgba(255,255,255,.8); border-color:rgba(109,40,217,.16); box-shadow:0 12px 30px rgba(76,29,149,.1)}
+.card-media{background:linear-gradient(160deg,#151038,#07051a)}
+.card-media::after{background:linear-gradient(180deg, transparent 54%, rgba(4,3,12,.68) 100%)}
+.card-name h3{letter-spacing:-.015em}
+.card-tagline{color:var(--muted)}
+.chip{background:rgba(167,139,250,.14); color:#ddd6fe}
+.chip.accent{background:linear-gradient(120deg, rgba(196,181,253,.24), rgba(103,232,249,.18)); color:#e0d9ff; border:1px solid rgba(103,232,249,.24)}
+.toolbar{background:linear-gradient(180deg, var(--bg) 58%, transparent)}
+.toolbar-inner{background:rgba(14,12,34,.72); backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px); border:1px solid rgba(167,139,250,.24); box-shadow:0 12px 34px rgba(2,0,18,.45)}
+.stat{background:rgba(14,12,34,.72); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); border:1px solid rgba(167,139,250,.22); box-shadow:inset 0 1px 0 rgba(196,181,253,.07)}
+.stat::after{background:radial-gradient(circle, rgba(103,232,249,.24), transparent 70%)}
+.stat[data-cat="all"] .num{background:linear-gradient(120deg,#c4b5fd,#67e8f9 55%,#f0abfc); -webkit-background-clip:text; background-clip:text; color:transparent}
+.search input, .sort-wrap select{background:rgba(10,8,28,.78); border-color:rgba(167,139,250,.24)}
+.search input:focus{border-color:#67e8f9; box-shadow:0 0 0 3px rgba(103,232,249,.2)}
+.tab{border-color:rgba(167,139,250,.26); color:var(--muted); background:rgba(14,12,34,.4)}
+.tab:hover{border-color:rgba(103,232,249,.5); color:#fff}
+.tab.active{background:linear-gradient(120deg, rgba(139,92,246,.95), rgba(34,211,238,.85)); color:#05030f; box-shadow:0 6px 24px rgba(99,102,241,.5), 0 0 20px rgba(34,211,238,.25)}
+footer{border-top-color:rgba(167,139,250,.2)}
+.modal-backdrop{background:rgba(3,2,12,.78)}
+.modal-panel{background:rgba(12,10,30,.96); border-color:rgba(103,232,249,.3); box-shadow:0 30px 90px rgba(0,0,10,.8), 0 0 60px rgba(99,102,241,.18)}
+.modal-topbar{background:rgba(12,10,30,.98)}
+.m-figure{background:linear-gradient(160deg,#151038,#07051a)}
+.m-data, .m-story, .m-abil{background:rgba(20,16,48,.55)}
+.m-sec-title{color:#67e8f9}
+.part-label{background:rgba(167,139,250,.2); color:#e0d9ff}
+.m-tag{background:rgba(167,139,250,.14); color:#ddd6fe}
+.m-profile-link{color:#0a0618; background:linear-gradient(120deg,#c4b5fd,#67e8f9 60%,#f0abfc)}
+/* ---- 🌌 cosmic sky fixed layer (pointer-events:none · z-index:0 · content z-index:1) ---- */
+.hero, main.wrap, body > footer{position:relative; z-index:1}
+.cosmic-sky{position:fixed; inset:0; z-index:0; overflow:hidden; pointer-events:none; background:
+  radial-gradient(1100px 700px at 12% -10%, rgba(99,102,241,.22), transparent 62%),
+  radial-gradient(950px 620px at 88% 4%, rgba(168,85,247,.18), transparent 58%),
+  radial-gradient(900px 640px at 50% 112%, rgba(34,211,238,.14), transparent 64%);}
+html[data-theme="light"] .cosmic-sky{opacity:.55}
+.cosmic-sky .nebula-dust{position:absolute; inset:-18%; background:
+  radial-gradient(closest-side at 26% 38%, rgba(99,102,241,.22), transparent 70%),
+  radial-gradient(closest-side at 74% 62%, rgba(168,85,247,.18), transparent 70%),
+  radial-gradient(closest-side at 55% 20%, rgba(34,211,238,.12), transparent 70%);
+  filter:blur(22px); animation:cosmicDrift 26s ease-in-out infinite alternate}
+.cosmic-sky .starfield{position:absolute; inset:0; opacity:.96}
+.cosmic-sky .stars-a{background-image:
+  radial-gradient(2px 2px at 12% 22%, #fff, transparent 62%), radial-gradient(1.5px 1.5px at 32% 68%, #e0e7ff, transparent 62%),
+  radial-gradient(2.2px 2.2px at 57% 14%, #fff, transparent 62%), radial-gradient(1.5px 1.5px at 74% 48%, #c4b5fd, transparent 62%),
+  radial-gradient(1.9px 1.9px at 88% 82%, #fff, transparent 62%), radial-gradient(1.4px 1.4px at 45% 88%, #a5f3fc, transparent 62%),
+  radial-gradient(1.7px 1.7px at 6% 58%, #fbcfe8, transparent 62%), radial-gradient(1.4px 1.4px at 22% 40%, #fff, transparent 62%),
+  radial-gradient(1.5px 1.5px at 66% 78%, #fff, transparent 62%), radial-gradient(1.3px 1.3px at 92% 36%, #e0e7ff, transparent 62%);
+  background-size:560px 560px; animation:cosmicTwinkle 5.6s ease-in-out infinite alternate}
+.cosmic-sky .stars-b{opacity:.85; background-image:
+  radial-gradient(1.4px 1.4px at 18% 12%, #fff, transparent 60%), radial-gradient(1.8px 1.8px at 64% 32%, #67e8f9, transparent 60%),
+  radial-gradient(1.4px 1.4px at 82% 72%, #fff, transparent 60%), radial-gradient(2px 2px at 38% 82%, #f0abfc, transparent 60%),
+  radial-gradient(1.4px 1.4px at 92% 24%, #e0e7ff, transparent 60%), radial-gradient(1.6px 1.6px at 52% 56%, #fff, transparent 60%),
+  radial-gradient(1.4px 1.4px at 7% 44%, #fff, transparent 60%), radial-gradient(1.6px 1.6px at 29% 92%, #c4b5fd, transparent 60%);
+  background-size:760px 760px; opacity:.75; animation:cosmicTwinkle 8.2s ease-in-out infinite alternate-reverse}
+.cosmic-sky .stars-c{background-image:
+  radial-gradient(2.4px 2.4px at 27% 31%, rgba(196,181,253,.95), transparent 70%), radial-gradient(2.2px 2.2px at 71% 18%, rgba(103,232,249,.9), transparent 70%),
+  radial-gradient(2.6px 2.6px at 86% 60%, rgba(240,171,252,.85), transparent 70%), radial-gradient(2px 2px at 9% 76%, rgba(255,255,255,.9), transparent 70%);
+  background-size:980px 980px; filter:drop-shadow(0 0 6px rgba(167,139,250,.7)); animation:cosmicTwinkle 4.4s ease-in-out infinite alternate}
+.cosmic-sky .shooting{position:absolute; top:6%; left:-18%; width:170px; height:2px; border-radius:999px;
+  background:linear-gradient(90deg, rgba(255,255,255,0), rgba(196,181,253,.95) 58%, #ecfeff);
+  filter:drop-shadow(0 0 7px rgba(103,232,249,.95)); transform:rotate(20deg); opacity:0; animation:cosmicShoot 11s linear infinite}
+.cosmic-sky .shooting.s2{top:34%; width:130px; animation-delay:5.4s; animation-duration:14s}
+@keyframes cosmicTwinkle{0%{opacity:.32} 50%{opacity:.95} 100%{opacity:.5}}
+@keyframes cosmicDrift{0%{transform:translate3d(-2%,-1%,0) scale(1)} 100%{transform:translate3d(2%,1.5%,0) scale(1.06)}}
+@keyframes cosmicShoot{0%,84%{opacity:0; transform:translate3d(0,0,0) rotate(20deg)} 86%{opacity:1} 100%{opacity:0; transform:translate3d(135vw,48vh,0) rotate(20deg)}}
+@media (max-width:560px){ .cosmic-sky .shooting{width:110px} .hero-en{letter-spacing:.1em} }
+@media (prefers-reduced-motion:reduce){ .cosmic-sky .shooting{display:none} .cosmic-sky .nebula-dust{animation:none} }
+</style>
 <style>
 /* ============ IMAGE SAVE PROTECTION (v=728b) — 우클릭·드래그·모바일 롱프레스 저장 방지 ============ */
 img, .card-media, .m-figure, .m-figure img, .m-thumbs, .m-thumb, .m-thumb img, dialog.lightbox, .lightbox-scroll, .lightbox-stage, .lightbox-stage img{
@@ -380,17 +519,28 @@ img, .card-media, .m-figure, .m-figure img, .m-thumbs, .m-thumb, .m-thumb img, d
 </head>
 <body>
 
+<!-- 🌌 COSMIC THEME — 아르카디아 우주 아카이브 (pointer-events:none · aria-hidden · prefers-reduced-motion 대응) -->
+<div class="cosmic-sky" id="cosmicSky" aria-hidden="true">
+  <div class="nebula-dust"></div>
+  <div class="starfield stars-a"></div>
+  <div class="starfield stars-b"></div>
+  <div class="starfield stars-c"></div>
+  <span class="shooting s1"></span>
+  <span class="shooting s2"></span>
+</div>
+
 <header class="hero">
   <div class="wrap">
     <div class="hero-top">
-      <span class="eyebrow"><span class="dot"></span>ARCADIA DRAGON ARCHIVE</span>
+      <span class="eyebrow"><span class="dot"></span>🌌 ARCADIA DRAGON ARCHIVE</span>
       <div class="hero-actions">
-        <a class="nightbat-link" href="https://arctarafurry.github.io/night-bat-squadron/?v=820" target="_blank" rel="noopener">🛡️ 스틸 베일 · 🦇 박쥐 특수편대 사이트 바로가기 ↗</a>
+        <a class="nightbat-link" href="https://arctarafurry.github.io/night-bat-squadron/?v=824" target="_blank" rel="noopener">🛡️ 스틸 베일 · 🦇 박쥐 특수편대 사이트 바로가기 ↗</a>
         <button type="button" id="themeToggle" class="theme-toggle" aria-label="다크/라이트 테마 전환">🌙 다크</button>
       </div>
     </div>
     <h1>드래곤 캐릭터 도감</h1>
-    <p class="lede">아크타라님의 드래곤·수인 캐릭터 아카이브. <strong>일러스트 · CHARACTER DATA · 외형·성격·고유 능력 · 5부작 이야기</strong>를 한곳에서 — 2026년 12월 29일 최신 캐릭터까지 수록했습니다. 카드를 눌러 자세히 보고, 검색과 필터로 빠르게 찾아보세요. 〈스틸 베일 (Steel Veil)〉과 〈박쥐 특수편대 (Night-Bat Special Squadron)〉 대원 820명은 별도 사이트 — <a href="https://arctarafurry.github.io/night-bat-squadron/?v=820" target="_blank" rel="noopener"><strong>🛡️ 스틸 베일 · 🦇 박쥐 특수편대 사이트 바로가기</strong></a> — 에서 볼 수 있습니다.</p>
+    <p class="hero-en">아르카디아 우주 아카이브 · ARCADIA COSMIC ARCHIVE</p>
+    <p class="lede">아크타라님의 드래곤·수인 캐릭터 아카이브. <strong>일러스트 · CHARACTER DATA · 외형·성격·고유 능력 · 5부작 이야기</strong>를 한곳에서 — 2026년 12월 29일 최신 캐릭터까지 수록했습니다. 카드를 눌러 자세히 보고, 검색과 필터로 빠르게 찾아보세요. 〈스틸 베일 (Steel Veil)〉과 〈박쥐 특수편대 (Night-Bat Special Squadron)〉 대원 824명은 별도 사이트 — <a href="https://arctarafurry.github.io/night-bat-squadron/?v=824" target="_blank" rel="noopener"><strong>🛡️ 스틸 베일 · 🦇 박쥐 특수편대 사이트 바로가기</strong></a> — 에서 볼 수 있습니다.</p>
     <div class="hero-stats" id="heroStats" aria-label="수록 현황"></div>
   </div>
 </header>
@@ -404,7 +554,7 @@ img, .card-media, .m-figure, .m-figure img, .m-thumbs, .m-thumb, .m-thumb img, d
         <button type="button" id="clearSearch" class="clear-search" aria-label="검색어 지우기">✕</button>
       </div>
       <div class="tabs" id="tabs" role="tablist" aria-label="소속별 필터"></div>
-      <a class="tab tab-link" href="https://arctarafurry.github.io/night-bat-squadron/?v=820" target="_blank" rel="noopener">🛡️ 스틸 베일 · 🦇 박쥐 특수편대 ↗</a>
+      <a class="tab tab-link" href="https://arctarafurry.github.io/night-bat-squadron/?v=824" target="_blank" rel="noopener">🛡️ 스틸 베일 · 🦇 박쥐 특수편대 ↗</a>
     </div>
     <div class="toolbar-meta">
       <span id="resultCount" aria-live="polite"></span>
@@ -430,7 +580,7 @@ img, .card-media, .m-figure, .m-figure img, .m-thumbs, .m-thumb, .m-thumb img, d
   <div class="wrap foot-inner">
     <span><strong>ARCADIA DRAGON ARCHIVE</strong> · 드래곤 캐릭터 도감 · 총 <span id="footCount"></span>명 수록</span>
     <span>정적 사이트 (index.html + images/) · GitHub Pages 바로 업로드 가능 · 최신 반영 2026-12-29</span>
-    <a class="foot-link" href="https://arctarafurry.github.io/night-bat-squadron/?v=820" target="_blank" rel="noopener">🛡️ 스틸 베일 · 🦇 박쥐 특수편대 (Night-Bat Special Squadron) 사이트 바로가기 ↗</a>
+    <a class="foot-link" href="https://arctarafurry.github.io/night-bat-squadron/?v=824" target="_blank" rel="noopener">🛡️ 스틸 베일 · 🦇 박쥐 특수편대 (Night-Bat Special Squadron) 사이트 바로가기 ↗</a>
   </div>
 </footer>
 

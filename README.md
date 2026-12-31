@@ -1,9 +1,9 @@
 # 🐉 ARCADIA DRAGON ARCHIVE — 드래곤 캐릭터 도감
 
 아크타라님이 만든 드래곤·수인 캐릭터 **56명**의 일러스트·프로필·CHARACTER DATA·5부작 이야기를 한눈에 볼 수 있는 정적 웹사이트입니다.
-외부 CDN이나 백엔드 없이 `index.html` 한 장과 `images/` 폴더만으로 동작해 **GitHub Pages·Netlify·Vercel·일반 웹 호스팅** 어디에나 그대로 올릴 수 있습니다.
+외부 CDN이나 백엔드 없이 `index.html` 한 장과 `images/` 폴더만으로 동작해(우주 테마 글꼴만 Google Fonts에서 불러오며, 연결되지 않아도 폴백 글꼴로 그대로 동작) **GitHub Pages·Netlify·Vercel·일반 웹 호스팅** 어디에나 그대로 올릴 수 있습니다.
 
-> 🛡️ **〈스틸 베일 (Steel Veil)〉 · 🦇 〈박쥐 특수편대 (Night-Bat Special Squadron)〉 대원 820명은 별도 사이트에서 볼 수 있습니다** — <https://arctarafurry.github.io/night-bat-squadron/> (저장소 `ArctaraFurry/night-bat-squadron`). 이 아카이브 상단 헤더·필터 바·푸터의 「🛡️ 스틸 베일 · 🦇 박쥐 특수편대 사이트 바로가기」 링크로 바로 이동할 수 있습니다.
+> 🛡️ **〈스틸 베일 (Steel Veil)〉 · 🦇 〈박쥐 특수편대 (Night-Bat Special Squadron)〉 대원 824명은 별도 사이트에서 볼 수 있습니다** — <https://arctarafurry.github.io/night-bat-squadron/> (저장소 `ArctaraFurry/night-bat-squadron`). 이 아카이브 상단 헤더·필터 바·푸터의 「🛡️ 스틸 베일 · 🦇 박쥐 특수편대 사이트 바로가기」 링크로 바로 이동할 수 있습니다.
 
 ## 수록 현황 (2026-12-29 기준)
 
@@ -42,7 +42,8 @@
 - **정렬** — 최신 등록순 · 이름순 · 키 큰 순 · 날개폭 큰 순
 - **카드 → 상세 모달** — 모달 상단의 **`← 이전 대원` / `다음 대원 →`** 버튼(키보드 `←` `→`)으로 현재 필터·검색 결과 목록 순서대로 대원 이동, 큰 일러스트(장면 추가 컷 썸네일 전환), CHARACTER DATA 스펙표, 외형·성격·고유 능력·인간관계, 대표 에피소드 5부작(접었다 펼치기)
 - **붉은 불씨의 기록 프로필 문서** — #39 카엘 · #40 루시안 카드 모달의 「상세 HTML 프로필 열기」 링크로 `archive/crimson-ember/kael_profile.html` · `lucian_profile.html`을 열 수 있습니다(도감 56명에 정식 포함, 상단 배너 게시글은 제거)
-- **다크 / 라이트 테마 토글** (기본 다크, 선택값 브라우저에 저장)
+- **🌌 우주(코스믹) 테마** — 짙은 성운 팔레트(`--bg #04030c` · 인디고/바이올렛/시안 네뷸라 글로우) · 반짝이는 별밭(트윙클 별 3레이어 + 슈팅스타 + 성운 더스트, `pointer-events:none`·`aria-hidden`·`prefers-reduced-motion` 대응) · 유리 질감 카드(`rgba(14,12,34,.72)` + 별빛 보더 글로우 & 호버 엘리베이션) · 코스믹 그라데이션 제목(`#c4b5fd` → `#67e8f9` → `#f0abfc`) · Google Fonts **Space Grotesk**(디스플레이) + **Gowun Batang**(제목) + **Gowun Dodum**(본문, 폴백 포함)
+- **다크 / 라이트 테마 토글** (기본 다크, 선택값 브라우저에 저장) — 우주 테마도 다크/라이트 모두 지원
 - **완전 반응형** — 스마트폰·태블릿·데스크톱
 - 이미지 `loading="lazy"` + WebP 최적화(표시용 `images/opt/*.webp`) + 원본 PNG(`images/*.png`) 링크
 
